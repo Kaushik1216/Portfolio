@@ -1,0 +1,158 @@
+.research-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.papers-list {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.paper-card {
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.paper-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.paper-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.paper-year {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.paper-title {
+  font-size: clamp(1.25rem, 2.3vw, 1.65rem);
+  font-weight: 700;
+  line-height: 1.28;
+  letter-spacing: -0.02em;
+}
+
+.paper-authors {
+  color: var(--text-secondary);
+  font-weight: 500;
+  font-size: 0.94rem;
+}
+
+.paper-venue {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.paper-summary {
+  color: var(--text-secondary);
+  font-size: 0.97rem;
+  line-height: 1.65;
+}
+
+.paper-metrics-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(120px, 190px));
+  gap: 12px;
+  margin: 4px 0;
+}
+
+.paper-metric-box {
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.paper-metric-val {
+  font-size: 1.28rem;
+  font-weight: 700;
+}
+
+.paper-metric-lbl {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.paper-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.paper-expandable {
+  overflow: hidden;
+}
+
+.paper-expand-inner {
+  margin-top: 10px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.paper-sub-title {
+  font-size: 1.02rem;
+  font-weight: 700;
+}
+
+.paper-contrib-list {
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+}
+
+.paper-bibtex-box {
+  padding: 14px;
+  border-radius: var(--radius-sm);
+  background: var(--glass-bg-strong);
+  border: 1px solid var(--glass-border);
+}
+
+.bibtex-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+
+.bibtex-pre {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.77rem;
+  color: var(--text-secondary);
+  overflow-x: auto;
+  line-height: 1.5;
+}
+
+@media (max-width: 640px) {
+  .paper-card {
+    padding: 20px;
+  }
+
+  .paper-metrics-row {
+    grid-template-columns: 1fr;
+  }
+}

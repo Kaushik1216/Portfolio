@@ -1,0 +1,72 @@
+import React from 'react';
+import { fireEvent, render, screen, waitForElementToBeRemoved } from '@testing-library/react';
+import { Provider } from 'react-redux';
+import { MemoryRouter } from 'react-router-dom';
+import { MotionConfig } from 'framer-motion';
+import store from './store';
+import App from './App';
+
+function renderWithProviders(initialRoute = '/Portfolio') {
+  return render(
+    <Provider store={store}>
+      <MotionConfig reducedMotion="always">
+        <MemoryRouter initialEntries={[initialRoute]}>
+          <App />
+        </MemoryRouter>
+      </MotionConfig>
+    </Provider>
+  );
+}
+
+describe('Portfolio App', () => {
+  test('renders home view with Kaushik Vishwakarma and Samsung highlight', () => {
+    renderWithProviders('/Portfolio');
+    expect(screen.getByRole('heading', { name: /Kaushik Vishwakarma/i })).toBeInTheDocument();
+    expect(screen.getByText(/Samsung India Electronics/i)).toBeInTheDocument();
+  });
+
+  test('renders dedicated Research publications view', () => {
+    renderWithProviders('/Portfolio/research');
+    expect(screen.getByRole('heading', { name: /Select-and-Fill/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /ScoliGaitX/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /Cassava Leaf Disease/i })).toBeInTheDocument();
+  });
+
+  test('filters Work projects, opens modal, and closes via Close button', async () => {
+    renderWithProviders('/Portfolio/works');
+    const distTab = screen.getByRole('tab', { name: /Distributed Systems/i });
+    fireEvent.click(distTab);
+    expect(await screen.findByText(/TaskMesh/i)).toBeInTheDocument();
+
+    fireEvent.click(screen.getByText(/TaskMesh/i));
+    expect(await screen.findByRole('dialog')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: /^Close$/i }));
+    await waitForElementToBeRemoved(() => screen.queryByRole('dialog'));
+  });
+
+  test('navigates to Contact via navbar link', async () => {
+    renderWithProviders('/Portfolio/works');
+    fireEvent.click(screen.getByRole('menuitem', { name: /Contact/i }));
+    expect(await screen.findByRole('button', { name: /Send Message/i })).toBeInTheDocument();
+  });
+
+  test('renders Experience timeline and switches companies', async () => {
+    renderWithProviders('/Portfolio/experience');
+    expect(screen.getByText(/Knox Claw ReAct Harness/i)).toBeInTheDocument();
+    fireEvent.click(screen.getByText(/Google Summer of Code/i));
+    expect(
+      await screen.findByText(/CUPS 3.x Migration Compatibility/i)
+    ).toBeInTheDocument();
+  });
+
+  test('renders About and Contact views cleanly', () => {
+    renderWithProviders('/Portfolio/about');
+    expect(
+      screen.getByRole('heading', { name: /Indian Institute of Technology \(IIT\), Mandi/i })
+    ).toBeInTheDocument();
+
+    renderWithProviders('/Portfolio/contact');
+    expect(screen.getByRole('button', { name: /Send Message/i })).toBeInTheDocument();
+  });
+});
