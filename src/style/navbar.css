@@ -161,18 +161,84 @@
   background: var(--glass-bg-hover);
 }
 
-@media (max-width: 768px) {
-  .nav-links {
-    display: none;
-  }
-}
-
-@media (max-width: 520px) {
+@media (max-width: 1024px) {
   .glass-nav-wrapper {
-    padding: 10px 12px 0;
+    padding: 12px 14px 0;
+  }
+
+  .glass-navbar {
+    gap: 6px;
+    padding: 6px 10px;
+  }
+
+  .nav-brand {
+    gap: 7px;
+    padding: 2px;
+  }
+
+  .nav-logo-ring {
+    width: 34px;
+    height: 34px;
+  }
+
+  .nav-brand-name {
+    font-size: 0.92rem;
   }
 
   .nav-brand-sub {
     display: none;
+  }
+
+  .nav-links {
+    gap: 2px;
+    padding: 3px;
+  }
+
+  .nav-link-item {
+    padding: 6px 9px;
+    font-size: 0.79rem;
+  }
+
+  .nav-actions {
+    gap: 6px;
+  }
+
+  .nav-resume-btn {
+    padding: 6px 10px;
+    font-size: 0.78rem;
+  }
+
+  .theme-toggle-btn {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+@media (max-width: 767px) {
+  .glass-nav-wrapper {
+    padding: 10px 12px 0;
+  }
+
+  .glass-navbar {
+    padding: 6px 10px;
+  }
+
+  .nav-links {
+    display: none;
+  }
+
+  .nav-logo-ring {
+    width: 34px;
+    height: 34px;
+  }
+
+  .nav-resume-btn {
+    padding: 6px 11px;
+    font-size: 0.76rem;
+  }
+
+  .theme-toggle-btn {
+    width: 34px;
+    height: 34px;
   }
 }

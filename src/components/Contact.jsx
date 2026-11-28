@@ -123,7 +123,7 @@ export default function Contact() {
             <input
               type="text"
               name="subject"
-              placeholder="AI Engineering / Research / Collaboration"
+              placeholder="AI / ML Role or Collaboration"
               required
               className="glass-input"
             />

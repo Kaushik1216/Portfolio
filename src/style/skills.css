@@ -6,9 +6,14 @@
 
 .exp-workspace {
   display: grid;
-  grid-template-columns: 340px 1fr;
+  grid-template-columns: minmax(250px, 320px) minmax(0, 1fr);
   gap: 22px;
   align-items: start;
+}
+
+.exp-sidebar,
+.exp-detail-wrap {
+  min-width: 0;
 }
 
 .exp-sidebar {
@@ -212,8 +217,36 @@
     grid-template-columns: 1fr;
   }
 
+  .exp-sidebar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
   .exp-highlights-grid,
   .stack-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .exp-page {
+    gap: 36px;
+  }
+
+  .exp-sidebar {
+    grid-template-columns: 1fr;
+  }
+
+  .exp-tab-card {
+    padding: 14px 34px 14px 16px;
+  }
+
+  .exp-detail-card {
+    padding: 20px 16px;
+  }
+
+  .stack-card {
+    padding: 18px 16px;
   }
 }

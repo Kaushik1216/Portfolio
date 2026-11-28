@@ -6,7 +6,7 @@
 
 .contact-grid {
   display: grid;
-  grid-template-columns: 1.15fr 0.95fr;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
   gap: 22px;
   align-items: start;
 }
@@ -17,6 +17,7 @@
   display: flex;
   flex-direction: column;
   gap: 16px;
+  min-width: 0;
 }
 
 .contact-card-title {
@@ -182,6 +183,11 @@
 }
 
 @media (max-width: 560px) {
+  .contact-form-card,
+  .contact-info-card {
+    padding: 20px 16px;
+  }
+
   .contact-row-2,
   .contact-socials-grid {
     grid-template-columns: 1fr;
