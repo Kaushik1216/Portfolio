@@ -48,10 +48,23 @@ export default function Contact() {
         text: 'Message delivered! I will get back to you soon.',
       });
       formRef.current.reset();
-    } catch {
+    } catch (err) {
+      const formData = new FormData(formRef.current);
+      const senderName = formData.get('name') || '';
+      const senderEmail = formData.get('email') || '';
+      const subject = formData.get('subject') || 'Portfolio Inquiry';
+      const body = formData.get('text') || '';
+      const mailtoHref = `mailto:${profileData.email}?subject=${encodeURIComponent(
+        `[Portfolio] ${subject}`
+      )}&body=${encodeURIComponent(
+        `From: ${senderName} (${senderEmail})\n\n${body}`
+      )}`;
+
+      console.error('EmailJS delivery failed:', err);
       setStatus({
         type: 'error',
-        text: 'Could not send via form right now — feel free to email directly.',
+        text: 'Email service could not deliver right now — send directly via your mail app or copy email below.',
+        mailtoHref,
       });
     } finally {
       setSending(false);
@@ -150,7 +163,13 @@ export default function Contact() {
                   status.type === 'success' ? 'is-success' : 'is-error'
                 }`}
               >
-                {status.text}
+                <span>{status.text}</span>
+                {status.mailtoHref && (
+                  <a href={status.mailtoHref} className="glass-chip toast-mailto-link">
+                    <Mail size={14} />
+                    <span>Open in Mail App</span>
+                  </a>
+                )}
               </motion.div>
             )}
           </AnimatePresence>
