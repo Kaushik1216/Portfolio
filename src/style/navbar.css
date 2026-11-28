@@ -134,7 +134,17 @@
 .nav-actions {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
+}
+
+.nav-cmd-btn {
+  cursor: pointer;
+  padding: 7px 11px;
+}
+
+.cmd-kbd {
+  font-size: 0.7rem;
+  opacity: 0.8;
 }
 
 .nav-resume-btn {
@@ -200,12 +210,20 @@
   }
 
   .nav-actions {
-    gap: 6px;
+    gap: 5px;
+  }
+
+  .nav-cmd-btn {
+    padding: 6px 8px;
+  }
+
+  .cmd-kbd {
+    display: none;
   }
 
   .nav-resume-btn {
-    padding: 6px 10px;
-    font-size: 0.78rem;
+    padding: 6px 9px;
+    font-size: 0.76rem;
   }
 
   .theme-toggle-btn {

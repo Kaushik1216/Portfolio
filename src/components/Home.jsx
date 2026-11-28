@@ -18,7 +18,7 @@ import {
   projectsData,
   publicationsData,
 } from '../data/portfolioData';
-import meImg from './images/me5.jpeg';
+import meImg from './images/profile-studio.jpg';
 import '../style/home.css';
 
 const containerVariants = {
@@ -41,6 +41,7 @@ const itemVariants = {
 export default function Home() {
   const [roleIdx, setRoleIdx] = useState(0);
   const [snippetIdx, setSnippetIdx] = useState(0);
+  const [tilt, setTilt] = useState({ rx: 0, ry: 0, gx: 50, gy: 50, active: false });
 
   useEffect(() => {
     const roleTimer = setInterval(() => {
@@ -48,6 +49,23 @@ export default function Home() {
     }, 3400);
     return () => clearInterval(roleTimer);
   }, []);
+
+  const handleCardMove = (e) => {
+    if (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const px = (e.clientX - rect.left) / rect.width;
+    const py = (e.clientY - rect.top) / rect.height;
+    setTilt({
+      rx: (0.5 - py) * 7,
+      ry: (px - 0.5) * 9,
+      gx: px * 100,
+      gy: py * 100,
+      active: true,
+    });
+  };
+
+  const resetTilt = () =>
+    setTilt({ rx: 0, ry: 0, gx: 50, gy: 50, active: false });
 
   const activeSnippet = codeSnippets[snippetIdx];
   const featuredProjects = projectsData.filter((p) => p.featured).slice(0, 3);
@@ -147,7 +165,24 @@ export default function Home() {
 
         {/* HERO RIGHT: GLASS PORTRAIT + LIVE SNIPPET */}
         <motion.div className="hero-right" variants={itemVariants}>
-          <div className="portrait-glass-card glass-surface sheen-card">
+          <div
+            className="portrait-glass-card glass-surface sheen-card"
+            onMouseMove={handleCardMove}
+            onMouseLeave={resetTilt}
+            style={{
+              transform: `perspective(1000px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
+              transition: tilt.active
+                ? 'transform 0.1s ease-out'
+                : 'transform 0.45s cubic-bezier(0.22, 1, 0.36, 1)',
+            }}
+          >
+            <div
+              className="portrait-glare"
+              style={{
+                opacity: tilt.active ? 1 : 0,
+                background: `radial-gradient(circle 220px at ${tilt.gx}% ${tilt.gy}%, rgba(255,255,255,0.16), transparent 70%)`,
+              }}
+            />
             <div className="portrait-frame">
               <img
                 src={meImg}

@@ -14,7 +14,7 @@ import {
   educationData,
   profileData,
 } from '../data/portfolioData';
-import meImg from './images/me5.jpeg';
+import meImg from './images/profile-studio.jpg';
 import '../style/about.css';
 
 const fadeUp = {

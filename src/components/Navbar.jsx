@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 import { motion, useScroll, useSpring } from 'framer-motion';
 import { useDispatch, useSelector } from 'react-redux';
-import { FileText, Moon, Sun } from 'lucide-react';
+import { FileText, Moon, Search, Sun } from 'lucide-react';
 import { toggleTheme } from '../store/themeSlice';
 import { profileData } from '../data/portfolioData';
 import favDark from './images/favicondark.png';
@@ -18,7 +18,7 @@ const navItems = [
   { label: 'Contact', to: '/Portfolio/contact' },
 ];
 
-export default function Navbar() {
+export default function Navbar({ onOpenCommand }) {
   const mode = useSelector((state) => state.theme.mode);
   const dispatch = useDispatch();
   const location = useLocation();
@@ -97,6 +97,17 @@ export default function Navbar() {
         </ul>
 
         <div className="nav-actions">
+          <button
+            type="button"
+            onClick={onOpenCommand}
+            className="glass-chip nav-cmd-btn"
+            aria-label="Open quick search"
+            title="Quick Search (Ctrl+K)"
+          >
+            <Search size={14} />
+            <span className="cmd-kbd font-mono">⌘K</span>
+          </button>
+
           <a
             href={profileData.resumeUrl}
             target="_blank"

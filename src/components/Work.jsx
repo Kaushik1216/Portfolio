@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowUpRight,
@@ -21,8 +22,20 @@ const categories = [
 ];
 
 export default function Work() {
+  const location = useLocation();
   const [activeCategory, setActiveCategory] = useState('All');
   const [selectedProject, setSelectedProject] = useState(null);
+
+  useEffect(() => {
+    const targetId = location.state?.openProjectId;
+    if (targetId) {
+      const found = projectsData.find((p) => p.id === targetId);
+      if (found) {
+        setActiveCategory('All');
+        setSelectedProject(found);
+      }
+    }
+  }, [location.state]);
 
   const filteredProjects =
     activeCategory === 'All'

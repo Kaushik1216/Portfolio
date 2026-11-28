@@ -1,5 +1,5 @@
 import React from 'react';
-import { fireEvent, render, screen, waitForElementToBeRemoved } from '@testing-library/react';
+import { fireEvent, render, screen, waitForElementToBeRemoved, within } from '@testing-library/react';
 import { Provider } from 'react-redux';
 import { MemoryRouter } from 'react-router-dom';
 import { MotionConfig } from 'framer-motion';
@@ -68,5 +68,14 @@ describe('Portfolio App', () => {
 
     renderWithProviders('/Portfolio/contact');
     expect(screen.getByRole('button', { name: /Send Message/i })).toBeInTheDocument();
+  });
+
+  test('opens Quick Command Palette and filters results', async () => {
+    renderWithProviders('/Portfolio');
+    fireEvent.click(screen.getByRole('button', { name: /Open quick search/i }));
+    const dialog = await screen.findByRole('dialog', { name: /Quick Command Search/i });
+    const searchInput = within(dialog).getByPlaceholderText(/Search pages, projects/i);
+    fireEvent.change(searchInput, { target: { value: 'ScoliGaitX' } });
+    expect(await within(dialog).findByText(/IEEE\/CVF WACV 2026/i)).toBeInTheDocument();
   });
 });
