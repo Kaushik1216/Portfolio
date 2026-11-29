@@ -60,6 +60,38 @@ describe('Portfolio App', () => {
     ).toBeInTheDocument();
   });
 
+  test('opens mobile experience modal with bottom-right close button when stacked', async () => {
+    const originalMatchMedia = window.matchMedia;
+    window.matchMedia = (query) => ({
+      matches: query === '(max-width: 960px)',
+      media: query,
+      onchange: null,
+      addListener: () => {},
+      removeListener: () => {},
+      addEventListener: () => {},
+      removeEventListener: () => {},
+      dispatchEvent: () => false,
+    });
+
+    try {
+      renderWithProviders('/Portfolio/experience');
+      fireEvent.click(screen.getByText(/Google Summer of Code/i));
+      const dialog = await screen.findByRole('dialog', {
+        name: /Google Summer of Code/i,
+      });
+      expect(dialog).toBeInTheDocument();
+
+      fireEvent.click(
+        within(dialog).getByRole('button', { name: /Close experience details/i })
+      );
+      await waitForElementToBeRemoved(() =>
+        screen.queryByRole('dialog', { name: /Google Summer of Code/i })
+      );
+    } finally {
+      window.matchMedia = originalMatchMedia;
+    }
+  });
+
   test('renders About and Contact views cleanly', () => {
     renderWithProviders('/Portfolio/about');
     expect(

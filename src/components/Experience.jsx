@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { motion } from 'framer-motion';
+import React, { useEffect, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
   Brain,
   Briefcase,
@@ -9,6 +9,7 @@ import {
   MapPin,
   Server,
   Sparkles,
+  X,
 } from 'lucide-react';
 import { experienceData, skillCategories } from '../data/portfolioData';
 import '../style/skills.css';
@@ -20,10 +21,96 @@ const iconMap = {
   layers: Layers,
 };
 
+function ExperienceDetailContent({ exp }) {
+  return (
+    <>
+      <div className="exp-detail-header">
+        <div>
+          <div className="exp-detail-meta">
+            <span className="glass-pill">{exp.period}</span>
+            <span className="glass-chip">
+              <MapPin size={13} /> {exp.location}
+            </span>
+          </div>
+          <h2 className="exp-detail-company font-display">{exp.company}</h2>
+          <p className="exp-detail-role">{exp.role}</p>
+        </div>
+        <Briefcase size={28} style={{ color: exp.accent, flexShrink: 0 }} />
+      </div>
+
+      <p className="exp-detail-summary">{exp.summary}</p>
+
+      <div className="exp-tags-row">
+        {exp.tags.map((tag) => (
+          <span key={tag} className="glass-chip font-mono">
+            {tag}
+          </span>
+        ))}
+      </div>
+
+      <div className="exp-highlights-grid">
+        {exp.highlights.map((item, idx) => (
+          <motion.div
+            key={item.title}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: idx * 0.04 }}
+            className="exp-highlight-item glass-subtle"
+          >
+            <div className="exp-highlight-title">
+              <Sparkles size={14} style={{ color: exp.accent, flexShrink: 0 }} />
+              <span>{item.title}</span>
+            </div>
+            <p className="exp-highlight-desc">{item.detail}</p>
+          </motion.div>
+        ))}
+      </div>
+    </>
+  );
+}
+
 export default function Experience() {
   const [selectedId, setSelectedId] = useState(experienceData[0].id);
+  const [modalExpId, setModalExpId] = useState(null);
+  const [isStacked, setIsStacked] = useState(() =>
+    typeof window !== 'undefined' && window.matchMedia
+      ? window.matchMedia('(max-width: 960px)').matches
+      : false
+  );
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return undefined;
+    const mq = window.matchMedia('(max-width: 960px)');
+    const onChange = (e) => {
+      setIsStacked(e.matches);
+      if (!e.matches) setModalExpId(null);
+    };
+    setIsStacked(mq.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
+  useEffect(() => {
+    if (!modalExpId) return undefined;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setModalExpId(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [modalExpId]);
+
   const activeExp =
     experienceData.find((e) => e.id === selectedId) || experienceData[0];
+  const modalExp = modalExpId
+    ? experienceData.find((e) => e.id === modalExpId) || null
+    : null;
+
+  const handleSelectExp = (id) => {
+    setSelectedId(id);
+    if (isStacked) {
+      setModalExpId(id);
+    }
+  };
 
   return (
     <motion.div
@@ -42,7 +129,7 @@ export default function Experience() {
         </p>
       </div>
 
-      {/* INTERACTIVE TIMELINE + DETAIL PANEL */}
+      {/* INTERACTIVE TIMELINE + DESKTOP DETAIL PANEL */}
       <section className="exp-workspace">
         <div className="exp-sidebar">
           {experienceData.map((exp) => {
@@ -51,7 +138,7 @@ export default function Experience() {
               <button
                 key={exp.id}
                 type="button"
-                onClick={() => setSelectedId(exp.id)}
+                onClick={() => handleSelectExp(exp.id)}
                 className={`exp-tab-card glass-surface ${isSelected ? 'is-selected' : ''}`}
               >
                 {isSelected && (
@@ -84,50 +171,8 @@ export default function Experience() {
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
             className="exp-detail-card glass-surface-strong sheen-card"
           >
-              <div className="exp-detail-header">
-                <div>
-                  <div className="exp-detail-meta">
-                    <span className="glass-pill">{activeExp.period}</span>
-                    <span className="glass-chip">
-                      <MapPin size={13} /> {activeExp.location}
-                    </span>
-                  </div>
-                  <h2 className="exp-detail-company font-display">
-                    {activeExp.company}
-                  </h2>
-                  <p className="exp-detail-role">{activeExp.role}</p>
-                </div>
-                <Briefcase size={28} style={{ color: activeExp.accent }} />
-              </div>
-
-              <p className="exp-detail-summary">{activeExp.summary}</p>
-
-              <div className="exp-tags-row">
-                {activeExp.tags.map((tag) => (
-                  <span key={tag} className="glass-chip font-mono">
-                    {tag}
-                  </span>
-                ))}
-              </div>
-
-              <div className="exp-highlights-grid">
-                {activeExp.highlights.map((item, idx) => (
-                  <motion.div
-                    key={item.title}
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: idx * 0.05 }}
-                    className="exp-highlight-item glass-subtle"
-                  >
-                    <div className="exp-highlight-title">
-                      <Sparkles size={14} style={{ color: activeExp.accent }} />
-                      <span>{item.title}</span>
-                    </div>
-                    <p className="exp-highlight-desc">{item.detail}</p>
-                  </motion.div>
-                ))}
-              </div>
-            </motion.div>
+            <ExperienceDetailContent exp={activeExp} />
+          </motion.div>
         </div>
       </section>
 
@@ -173,6 +218,47 @@ export default function Experience() {
           })}
         </div>
       </section>
+
+      {/* MOBILE / TABLET POPUP MODAL WITH BOTTOM-RIGHT CLOSE BUTTON */}
+      <AnimatePresence>
+        {modalExp && (
+          <motion.div
+            className="exp-modal-backdrop"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setModalExpId(null)}
+          >
+            <motion.div
+              className="exp-modal-shell glass-surface-strong"
+              initial={{ opacity: 0, scale: 0.94, y: 24 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 16 }}
+              transition={{ type: 'spring', stiffness: 330, damping: 28 }}
+              onClick={(e) => e.stopPropagation()}
+              role="dialog"
+              aria-modal="true"
+              aria-label={`${modalExp.company} details`}
+            >
+              <div className="exp-modal-scroll">
+                <ExperienceDetailContent exp={modalExp} />
+              </div>
+
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setModalExpId(null);
+                }}
+                className="exp-modal-close-fab glass-surface-strong"
+                aria-label="Close experience details"
+              >
+                <X size={20} />
+              </button>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </motion.div>
   );
 }
